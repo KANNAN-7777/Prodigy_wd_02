@@ -1,0 +1,249 @@
+/* =============================================
+   PROJECT 2 — STOPWATCH APP
+   style.css
+   ============================================= */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #0a0c10;
+  --surface: #12151c;
+  --surface2:#1a1e28;
+  --border:  rgba(255,255,255,0.06);
+  --accent:  #00ff94;
+  --red:     #ff4d6d;
+  --yellow:  #ffd166;
+  --text:    #e0e4ee;
+  --muted:   #5a6070;
+  --font-display: 'Rajdhani', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 60px;
+}
+
+/* ── HEADER ── */
+header { text-align: center; margin-bottom: 44px; }
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(0,255,148,0.08);
+  border: 1px solid rgba(0,255,148,0.2);
+  padding: 5px 14px; border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 700; letter-spacing: 0.04em;
+  color: var(--text);
+}
+h1 span { color: var(--accent); }
+
+.subtitle { font-size: 0.875rem; color: var(--muted); margin-top: 6px; }
+
+/* ── CLOCK RING ── */
+.clock-container {
+  position: relative;
+  width: 280px; height: 280px;
+  margin: 0 auto 36px;
+}
+
+.ring-svg {
+  position: absolute; inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--surface2);
+  stroke-width: 6;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 754;
+  stroke-dashoffset: 754;
+  transition: stroke-dashoffset 0.05s linear, stroke 0.3s;
+  filter: drop-shadow(0 0 8px rgba(0,255,148,0.4));
+}
+
+.clock-face {
+  position: absolute;
+  inset: 16px;
+  background: var(--surface);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2px;
+}
+
+.clock-state {
+  font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px;
+  transition: color 0.3s;
+}
+.clock-state.running { color: var(--accent); }
+.clock-state.paused  { color: var(--yellow); }
+
+.clock-time {
+  font-family: var(--font-display);
+  font-size: 3rem; font-weight: 700;
+  letter-spacing: 0.02em; line-height: 1;
+  color: var(--text);
+}
+
+.clock-ms {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 600;
+  color: var(--muted); letter-spacing: 0.05em;
+}
+
+.lap-counter {
+  font-size: 0.7rem; color: var(--muted);
+  margin-top: 6px; letter-spacing: 0.05em;
+}
+
+/* ── CONTROLS ── */
+.controls {
+  display: flex; gap: 14px;
+  justify-content: center;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 0.9rem; font-weight: 600;
+  border: none; border-radius: 12px;
+  cursor: pointer; padding: 13px 30px;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  letter-spacing: 0.02em;
+}
+.btn:active { transform: scale(0.94) !important; }
+.btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; }
+
+.btn-start {
+  background: var(--accent); color: #080b10;
+  min-width: 120px;
+}
+.btn-start:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0,255,148,0.3);
+}
+.btn-start.stop { background: var(--red); color: #fff; }
+.btn-start.stop:hover { box-shadow: 0 10px 28px rgba(255,77,109,0.3); }
+
+.btn-lap {
+  background: var(--surface2); color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-lap:hover:not(:disabled) { border-color: rgba(255,255,255,0.15); background: #222838; }
+
+.btn-reset {
+  background: rgba(255,77,109,0.1); color: var(--red);
+  border: 1px solid rgba(255,77,109,0.2);
+}
+.btn-reset:hover:not(:disabled) { background: rgba(255,77,109,0.18); }
+
+/* ── LAP TABLE ── */
+.laps-header {
+  width: 100%; max-width: 500px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.laps-title {
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+}
+.laps-summary { font-size: 0.75rem; color: var(--muted); }
+
+.laps-table {
+  width: 100%; max-width: 500px;
+  border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+  background: var(--surface);
+}
+
+.laps-table-header {
+  display: grid; grid-template-columns: 60px 1fr 1fr 1fr;
+  padding: 10px 20px;
+  background: var(--surface2);
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.laps-list { max-height: 280px; overflow-y: auto; }
+.laps-list::-webkit-scrollbar { width: 3px; }
+.laps-list::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 2px; }
+
+.lap-row {
+  display: grid; grid-template-columns: 60px 1fr 1fr 1fr;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  animation: lapIn 0.3s ease;
+  transition: background 0.2s;
+}
+.lap-row:hover { background: var(--surface2); }
+.lap-row:last-child { border-bottom: none; }
+
+@keyframes lapIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.lap-num   { color: var(--muted); font-size: 0.8rem; }
+.lap-split { font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
+.lap-total { font-family: var(--font-display); font-size: 1rem; color: var(--muted); }
+
+.badge-best {
+  font-size: 0.68rem; font-weight: 700;
+  padding: 3px 9px; border-radius: 100px;
+  background: rgba(0,255,148,0.12); color: var(--accent);
+}
+.badge-worst {
+  font-size: 0.68rem; font-weight: 700;
+  padding: 3px 9px; border-radius: 100px;
+  background: rgba(255,77,109,0.12); color: var(--red);
+}
+
+.empty-laps {
+  text-align: center; padding: 36px 20px;
+  color: var(--muted); font-size: 0.875rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  margin-top: 52px;
+  font-size: 0.78rem; color: var(--muted);
+  text-align: center;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 400px) {
+  .clock-container { width: 240px; height: 240px; }
+  .clock-time { font-size: 2.5rem; }
+  .controls { flex-direction: column; align-items: center; }
+  .btn { width: 200px; text-align: center; }
+}

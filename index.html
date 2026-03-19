@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project 2 — Stopwatch App</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Project 2 of 5 — CodSoft Internship</div>
+    <h1>Stop<span>watch</span></h1>
+    <p class="subtitle">Precision timing with lap recording</p>
+  </header>
+
+  <!-- CLOCK RING -->
+  <div class="clock-container">
+    <svg class="ring-svg" viewBox="0 0 280 280">
+      <circle class="ring-bg"       cx="140" cy="140" r="120"/>
+      <circle class="ring-progress" id="ringProgress" cx="140" cy="140" r="120"/>
+    </svg>
+    <div class="clock-face">
+      <div class="clock-state" id="clockState">Ready</div>
+      <div class="clock-time"  id="clockTime">00:00</div>
+      <div class="clock-ms"    id="clockMs">.00</div>
+      <div class="lap-counter" id="lapCounter"></div>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <button class="btn btn-start" id="startBtn">Start</button>
+    <button class="btn btn-lap"   id="lapBtn"   disabled>Lap</button>
+    <button class="btn btn-reset" id="resetBtn" disabled>Reset</button>
+  </div>
+
+  <!-- LAP TABLE -->
+  <div class="laps-header" id="lapsHeader" style="display:none">
+    <span class="laps-title">Lap Times</span>
+    <span class="laps-summary" id="lapsSummary"></span>
+  </div>
+
+  <div class="laps-table" id="lapsTable" style="display:none">
+    <div class="laps-table-header">
+      <span>#</span>
+      <span>Split</span>
+      <span>Total</span>
+      <span>Status</span>
+    </div>
+    <div class="laps-list" id="lapsList">
+      <div class="empty-laps">No laps recorded yet</div>
+    </div>
+  </div>
+
+  <footer>Project 2 — Stopwatch App | Thamarai Kannan P · CodSoft</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
